@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+body{
+  background-color: #0d1321;
+}
+.about-section {
+  position: relative;
+  padding: 6rem 1rem;
+  overflow: hidden;
+  background-color: #0d1321;
+  color: #fff;
+}
+
+.about-blur-bg {
+  position: absolute;
+  top: 0;
+  left: 33%;
+  width: 500px;
+  height: 500px;
+  background: rgba(1, 222, 16, 0.05);
+  filter: blur(120px);
+  border-radius: 50%;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+}
+
+/* Header */
+.about-header {
+  margin-bottom: 4rem;
+}
+
+
+.about-section h2 {
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-family: 'Unbounded', sans-serif !important;
+  text-transform: uppercase;
+}
+
+.about-section h2 span {
+  color: #1490d9;
+  font-size: 1.1rem;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  padding-bottom: 3rem;
+}
+
+.about-text {
+  max-width: 700px;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.highlight {
+  color: #1490d9;
+}
+
+.about-image {
+  position: relative;
+}
+
+/* Keep the wrapper simple, no overflow or border-radius here */
+.image-wrapper {
+  position: relative;
+  width: 200px; /* Image size */
+  height: 200px; /* Image size */
+}
+
+/* Now apply border-radius directly to the image */
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 1;
+  position: relative;
+  border: 3px solid #1490d9; /* Border color around the image */
+}
+
+/* Move the border-outline outside the image-wrapper */
+.border-outline {
+  position: absolute;
+  top: -5px; /* Adjust the position around the image */
+  left: 40px; /* Same here to ensure it covers the image properly */
+  width: 210px; /* Make sure it covers the image size */
+  height: 210px; /* Same as width to keep it square */
+  border: 4px solid #1490d9; /* The color of the border */
+  z-index: 0; /* Ensure it stays behind the image */
+  box-shadow: 0 4px 12px rgba(100, 255, 218, 0.4); /* Optional glow effect */
+  transform: scale(1.1); /* Slight scaling to add depth */
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .about-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .about-text {
+    flex: 2;
+  }
+
+  .about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+}
+.about-more-btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d1321;
+  padding: 1rem 1.5rem;
+}
+.about-more {
+  padding: 0.75rem 1.5rem;
+  background-color: #1490d9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .border-outline {
+  display: none;
+}
+.image-wrapper {
+  display: none;
+}
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    padding-bottom: 1.5rem;
+    padding: 1rem;
+}
+.about-container {
+    padding: 1rem;
+}
+.about-section {
+  padding: 1rem 1rem;
+}
+.about-section h2 {
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+}

@@ -1,0 +1,178 @@
+/* =========================
+   ROOT STYLES
+========================= */
+.services-programs {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.services-programs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+.services-programs-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.services-programs-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1490d9;
+}
+
+.services-programs-header p {
+  margin-top: 15px;
+  color: #cbd5f5;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================
+   GRID LAYOUT
+========================= */
+.services-programs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* =========================
+   COLUMN
+========================= */
+.services-programs-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-programs-section-title {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+  border-left: 4px solid #01de10;
+  padding-left: 12px;
+}
+
+.services-programs-section-title.alt {
+  border-left: 4px solid #facc15;
+}
+
+/* =========================
+   CARDS GRID
+========================= */
+.services-programs-cards {
+  display: grid;
+  gap: 20px;
+}
+
+/* =========================
+   CARD DESIGN
+========================= */
+.services-programs-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.services-programs-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(1, 222, 16, 0.15),
+    transparent
+  );
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.services-programs-card:hover::before {
+  opacity: 1;
+}
+
+.services-programs-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(1, 222, 16, 0.4);
+}
+
+/* CSR variant */
+.alt-card:hover {
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+/* =========================
+   ICON
+========================= */
+.services-programs-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(1, 222, 16, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  color: #01de10;
+}
+
+.alt-icon {
+  background: rgba(250, 204, 21, 0.15);
+  color: #facc15;
+}
+
+/* =========================
+   TEXT
+========================= */
+.services-programs-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.services-programs-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5f5;
+}
+
+/* =========================
+   RESPONSIVENESS
+========================= */
+@media (max-width: 1024px) {
+  .services-programs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-programs-header h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-programs {
+    padding: 60px 15px;
+  }
+
+  .services-programs-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .services-programs-card {
+    padding: 18px;
+  }
+}

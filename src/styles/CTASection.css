@@ -1,0 +1,138 @@
+/* SECTION */
+.cta-section {
+  padding: 100px 20px;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: white;
+}
+
+.cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.cta-header {
+  text-align: left;
+  margin-bottom: 60px;
+}
+
+.cta-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-family: 'Unbounded', sans-serif !important;
+}
+
+.cta-header p {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* GRID */
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.cta-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+
+  transition: all 0.4s ease;
+  transform: translateY(0);
+}
+
+/* Glow effect */
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.25), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover */
+.cta-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.cta-card:hover .cta-glow {
+  opacity: 1;
+}
+
+/* CONTENT */
+.cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ICON */
+.cta-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  margin-bottom: 20px;
+}
+
+.cta-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+/* TEXT */
+.cta-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.cta-description {
+  font-size: 0.95rem;
+  color: #cbd5f5;
+  margin-bottom: 20px;
+}
+
+/* CTA LINK */
+.cta-cta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #60a5fa;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.cta-card:hover .cta-cta {
+  transform: translateX(5px);
+}
+
+/* ANIMATION */
+.cta-card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

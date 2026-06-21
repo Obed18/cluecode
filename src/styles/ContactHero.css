@@ -1,0 +1,36 @@
+/* styles/AboutSection.css */
+.contact-hero-section {
+  /* background-color: #9a7df7; */
+  padding: 4rem 1.5rem;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  padding-top: 8rem;
+  background: linear-gradient(135deg, #14034c49, rgba(2, 45, 130, 0.7)), url("../assets/Hero2.jpeg")
+      center/cover no-repeat;
+}
+
+.contact-hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.contact-hero-description {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .contact-hero-title {
+    font-size: 2rem;
+  }
+
+  .contact-hero-description {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+}
