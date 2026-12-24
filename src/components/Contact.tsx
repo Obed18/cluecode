@@ -8,15 +8,19 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljnppdg";
 const Contact: React.FC = () => {
   const [searchParams] = useSearchParams();
   const selectedService = searchParams.get("service") || "";
+  const selectedInquiry = searchParams.get("inquiry") || "";
+  const selectedMessage = searchParams.get("message") || "";
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     tel: "",
-    inquiry: selectedService ? "Hire Us" : "General Inquiry",
-    message: selectedService
-      ? `I would like to request a quote for ${selectedService}.`
-      : "",
+    inquiry: selectedInquiry || (selectedService ? "Hire Us" : "General Inquiry"),
+    message:
+      selectedMessage ||
+      (selectedService
+        ? `I would like to request a quote for ${selectedService}.`
+        : ""),
   });
   const [submissionStatus, setSubmissionStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -53,8 +57,8 @@ const Contact: React.FC = () => {
         name: "",
         email: "",
         tel: "",
-        inquiry: "General Inquiry",
-        message: "",
+        inquiry: selectedInquiry || "General Inquiry",
+        message: selectedMessage || "",
       });
     } catch {
       setSubmissionStatus("error");
@@ -187,6 +191,7 @@ const Contact: React.FC = () => {
                 <select
                   id="inquiry"
                   name="inquiry"
+                  disabled={Boolean(selectedInquiry)}
                   value={formData.inquiry}
                   onChange={(e) =>
                     setFormData({ ...formData, inquiry: e.target.value })
@@ -196,6 +201,8 @@ const Contact: React.FC = () => {
                   <option>Partner with Us</option>
                   <option>Join Program</option>
                   <option>Hire Us</option>
+                  <option>Join workshop</option>
+                  <option>Support Us</option>
                 </select>
               </div>
 
@@ -206,6 +213,7 @@ const Contact: React.FC = () => {
                     name="message"
                   rows={5}
                   required
+                    disabled={Boolean(selectedMessage)}
                   value={formData.message}
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })

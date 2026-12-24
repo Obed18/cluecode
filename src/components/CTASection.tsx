@@ -7,14 +7,14 @@ interface CTAItem {
   icon: React.ElementType;
   title: string;
   description: string;
-  link: string;
+  inquiry: string;
 }
 
 const ctas: CTAItem[] = [
-  { icon: Users, title: "Join Our Next Workshop", description: "Learn robotics, coding, and AI through practical experiences.", link: "/services" },
-  { icon: Handshake, title: "Partner with Us", description: "Collaborate with ClueCode on meaningful innovation projects.", link: "/partner" },
-  { icon: Zap, title: "Automate Your Business", description: "Use intelligent digital tools to work smarter and grow faster.", link: "/services" },
-  { icon: Heart, title: "Support STEM Education", description: "Help equip the next generation with future-ready skills.", link: "/partner" },
+  { icon: Users, title: "Join Our Next Workshop", description: "Learn robotics, coding, and AI through practical experiences.", inquiry: "Join Program" },
+  { icon: Handshake, title: "Partner with Us", description: "Collaborate with ClueCode on meaningful innovation projects.", inquiry: "Partner with Us" },
+  { icon: Zap, title: "Automate Your Business", description: "Use intelligent digital tools to work smarter and grow faster.", inquiry: "Hire Us" },
+  { icon: Heart, title: "Support STEM Education", description: "Help equip the next generation with future-ready skills.", inquiry: "Support Us" },
 ];
 
 const CTASection: React.FC = () => {
@@ -41,7 +41,10 @@ const CTASection: React.FC = () => {
                   </div>
                   <h3 className="cta-title">{cta.title}</h3>
                   <p className="cta-description">{cta.description}</p>
-                  <Link to={cta.link} className="cta-cta">
+                  <Link
+                    to={`/contact?inquiry=${encodeURIComponent(cta.inquiry)}`}
+                    className="cta-cta"
+                  >
                     <span>Explore</span>
                     <span className="cta-link-icon"><ArrowUpRight size={18} aria-hidden="true" /></span>
                   </Link>

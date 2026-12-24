@@ -60,16 +60,16 @@ const HeroSection: React.FC = () => {
         ))}
       </div>
 
-      <div className="hero-overlay"></div>
+      <div className="about-hero-overlay"></div>
 
       <motion.div
-        className="hero-content"
+        className="about-hero-content"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
         <motion.h1
-          className="hero-title typing-text"
+          className="about-hero-title typing-text"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 1 }}
@@ -84,7 +84,7 @@ const HeroSection: React.FC = () => {
         </motion.h1>
 
         <motion.p
-          className="hero-subtitle"
+          className="about-hero-subtitle"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1 }}

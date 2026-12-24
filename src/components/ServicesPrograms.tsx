@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -301,10 +302,22 @@ const ServicesPrograms: React.FC = () => {
 
                         <p>{item.description}</p>
 
-                        <a href="#contact" className="sp-card-link">
-                          {item.link}
-                          <ChevronRight size={15} />
-                        </a>
+                        {item.link === "Explore Program" ? (
+                          <Link
+                            to={`/contact?inquiry=${encodeURIComponent(
+                              "General Inquiry"
+                            )}&message=${encodeURIComponent(item.title)}`}
+                            className="sp-card-link"
+                          >
+                            {item.link}
+                            <ChevronRight size={15} />
+                          </Link>
+                        ) : (
+                          <a href="#contact" className="sp-card-link">
+                            {item.link}
+                            <ChevronRight size={15} />
+                          </a>
+                        )}
                       </div>
                     </motion.article>
                   );

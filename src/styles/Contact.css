@@ -156,6 +156,16 @@ textarea:focus {
   box-shadow: 0 0 0 2px #1490d9;
 }
 
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
 /* Button */
 .submit-btn {
   width: 100%;

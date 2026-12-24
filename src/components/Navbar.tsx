@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, MouseEvent } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { Link, NavLink, } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 
 const menuVariants: Variants = {
@@ -16,6 +16,7 @@ const sidebarVariants: Variants = {
 };
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null); // "ventures" | "about" | null
@@ -61,6 +62,10 @@ export default function Navbar() {
   }, [openDropdown, menuOpen]);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
+  const handleNavigation = (path: string) => {
+    setMenuOpen(false);
+    navigate(path);
+  };
 
     const navItems = [
     { path: "/", label: "Home" },
@@ -139,8 +144,18 @@ export default function Navbar() {
           {navLinks}
         </div>
         <div className="nav-buttons">
-          <button className="button-outline">Contact</button>
-          <button className="button-filled">Get Started</button>
+          <button
+            className="button-outline"
+            onClick={() => handleNavigation("/contact")}
+          >
+            Contact
+          </button>
+          <button
+            className="button-filled"
+            onClick={() => handleNavigation("/services")}
+          >
+            Get Started
+          </button>
         </div>
 
         {menuOpen ? (
@@ -211,8 +226,18 @@ export default function Navbar() {
                 transition={{ delay: 0.3, duration: 0.8 }}
               >
         <div className="mobile-nav-buttons">
-          <button className="button-outline">Contact</button>
-          <button className="button-filled">Get Started</button>
+          <button
+            className="button-outline"
+            onClick={() => handleNavigation("/contact")}
+          >
+            Contact
+          </button>
+          <button
+            className="button-filled"
+            onClick={() => handleNavigation("/services")}
+          >
+            Get Started
+          </button>
         </div>
                 <p>© 2025 ClueCode. All rights reserved.</p>
               </motion.div>
