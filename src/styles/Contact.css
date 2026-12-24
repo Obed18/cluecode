@@ -1,7 +1,7 @@
 /* General Layout */
 .contact-section {
   padding: 5rem 1rem;
-  background: radial-gradient(circle at top, #0f172a, #020617);
+  background: radial-gradient(circle at top, #f8fafc, #e2e8f0);
 }
 
 .contact-container {
@@ -27,7 +27,7 @@
 
 .contact-header p {
   font-size: 1.2rem;
-  color: #a1a9b8;
+  color: #64748b;
 }
 
 /* Grid Layout */
@@ -45,7 +45,7 @@
 /* Contact Info */
 .contact-info h3 {
   font-size: 1.75rem;
-  color: #dedede;
+  color: #1e293b;
   margin-bottom: 1.5rem;
   font-weight: 700;
 }
@@ -96,7 +96,7 @@
 
 .label {
   font-weight: 600;
-  color: #809cc1;
+  color: #475569;
 }
 
 .value {
@@ -118,10 +118,10 @@
 }
 
 .contact-form {
-  background: #0d1321;
+  background: #ffffff;
   padding: 2rem;
   border-radius: 1.25rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.309);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
 }
 
 .form-group {
@@ -132,7 +132,7 @@ label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: #7f92b0;
+  color: #475569;
 }
 
 input,
@@ -140,12 +140,12 @@ select,
 textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid #141b27;
+  border: 1px solid #cbd5e1;
   border-radius: 0.5rem;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
-  color: #d1d5db;
-  background-color: #1e293b;
+  color: #1e293b;
+  background-color: #ffffff;
 }
 
 input:focus,
@@ -178,6 +178,26 @@ textarea:focus {
   transform: scale(1.03);
 }
 
+.submit-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.form-status.success {
+  color: #15803d;
+}
+
+.form-status.error {
+  color: #b91c1c;
+}
+
 .send-icon {
   width: 20px;
   height: 20px;
@@ -198,5 +218,4 @@ textarea#message {
   height: 100%;
   border: none;
 
-  filter: invert(90%) hue-rotate(180deg) brightness(90%) contrast(95%);
 }

@@ -4,6 +4,7 @@ import HeroSection from "../components/HeroSection";
 import AboutPreview from "../components/AboutPreview";
 import FocusAreas from "../components/FocusAreas";
 import VideoShowcase from "../components/VideoShowcase";
+import CTA from "../components/CTA";
 import CTASection from "../components/CTASection";
 import TrustedPartners from "../components/TrustedPartners";
 import Contact from "../components/Contact";
@@ -16,7 +17,8 @@ const Home = () => {
       <HeroSection />
       <AboutPreview />
       <FocusAreas />
-      <VideoShowcase />
+      {/* <VideoShowcase /> */}
+      <CTA />
       <CTASection />
       <TrustedPartners />
       <UpcomingEvents />

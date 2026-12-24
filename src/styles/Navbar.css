@@ -292,7 +292,7 @@
     width: 100%;
 }
 .logo-img {
-    height: 26px;
+    height: 45px;
 }
 }
 
@@ -330,15 +330,32 @@
 .active-indicator {
   position: absolute;
   inset: 0;
-  background: #1491d93a;
+  background: #1491d929;
   z-index: 0;
   pointer-events: none;
   box-shadow:
     0 4px 14px #1491d926,
     0 0 20px #1491d90a;
+  border-bottom: 4px solid #1490d9;
 }
 
 .link-text {
   position: relative;
   z-index: 1;
+}
+.sidebar-footer-bottom{
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 100%;
+  padding: 1rem;
+  color: #addcf7;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.mobile-nav-buttons{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }

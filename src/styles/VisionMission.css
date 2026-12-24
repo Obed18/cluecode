@@ -1,6 +1,6 @@
 .vm-section {
   padding: 80px 20px;
-  background: linear-gradient(135deg, #0f172a, #020617);
+  background: linear-gradient(135deg, #f5f7fa, #ffffff);
   display: flex;
   justify-content: center;
 }
@@ -14,12 +14,11 @@
 }
 
 .vm-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
+  background: #ffffff;
   border-radius: 20px;
   padding: 30px;
-  color: #e2e8f0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: #0d1321;
+  box-shadow: 0 10px 30px rgba(13, 19, 33, 0.1);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -31,7 +30,7 @@
   inset: 0;
   border-radius: 20px;
   padding: 1px;
-  background: linear-gradient(135deg, #22c55e, #3b82f6);
+  background: linear-gradient(135deg, #1490d9, #00b18c);
   -webkit-mask: linear-gradient(#000 0 0) content-box, 
                 linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -47,7 +46,7 @@
 .vm-card p {
   font-size: 15px;
   line-height: 1.6;
-  color: #cbd5f5;
+  color: #596476;
 }
 
 .vm-icon {
@@ -61,17 +60,17 @@
 }
 
 .vm-icon.mission {
-  background: linear-gradient(135deg, #22c55e, #4ade80);
-  color: #022c22;
+  background: linear-gradient(135deg, #1490d9, #33a3e4);
+  color: #ffffff;
 }
 
 .vm-icon.vision {
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
-  color: #020617;
+  background: linear-gradient(135deg, #00b18c, #33c5a6);
+  color: #0d1321;
 }
 
 /* Hover Effect */
 .vm-card:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 50px rgba(13, 19, 33, 0.16);
 }

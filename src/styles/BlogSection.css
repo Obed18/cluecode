@@ -1,14 +1,21 @@
 /* BlogSection.css */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
 .blog-div {
-  background-color: #0d1321;
+  background-color: #f5f7fa;
 }
 .blog-section {
+  --blog-bg: #f5f7fa;
+  --blog-surface: #ffffff;
+  --blog-text: #0d1321;
+  --blog-muted: #596476;
+  --blog-border: #dbe2ea;
+  --blog-accent: #1490d9;
+
   font-family: "Poppins", sans-serif;
   padding: 2rem;
   max-width: 1200px;
   margin: auto;
-  background-color: #0d1321;
+  background-color: var(--blog-bg);
 }
 
 .blog-featured {
@@ -20,7 +27,7 @@
 
 .blog-featured-text {
   flex: 1;
-  color: #fff;
+  color: var(--blog-text);
 }
 
 .blog-featured-img {
@@ -31,8 +38,9 @@
 }
 
 .blog-badge {
-  background-color: #ffe600;
-  color: #000000;
+  background-color: #eaf5fb;
+  color: var(--blog-accent);
+  border: 1px solid rgba(20, 144, 217, 0.25);
   font-weight: bold;
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
@@ -48,19 +56,19 @@
 
 .blog-featured-text p {
   font-size: 1rem;
-  color: #b2b1b1;
+  color: var(--blog-muted);
   margin-bottom: 0.5rem;
 }
 
 .blog-meta {
   font-size: 0.875rem;
-  color: #cfcece;
+  color: var(--blog-muted);
   margin-bottom: 1rem;
 }
 
 .blog-read-more {
-  background-color: #1490d9;
-  color: #fff;
+  background-color: var(--blog-accent);
+  color: #ffffff;
   padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 2rem;
@@ -69,7 +77,7 @@
 }
 
 .blog-read-more:hover {
-  background-color: rgba(2, 45, 130, 0.7);
+  background-color: #0b6fa8;
 }
 
 .blog-latest-heading {
@@ -78,7 +86,7 @@
   margin-bottom: 2rem;
   margin-top: 3rem;
   font-family: 'Unbounded', sans-serif !important;
-  color: #fff;
+  color: var(--blog-text);
 }
 
 .blog-articles-grid {
@@ -92,10 +100,11 @@
   transition: transform 0.3s ease;
 }
 .blog-article-content-card {
-  background-color: #202f51;
+  background-color: var(--blog-surface);
+  border: 1px solid var(--blog-border);
   border-radius: 1rem;
   padding: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 22px rgba(13, 19, 33, 0.08);
   transition: transform 0.3s ease;
 }
 
@@ -105,8 +114,8 @@
 }
 
 .blog-tag {
-  background-color: #1490d9;
-  color: #fff;
+  background-color: var(--blog-accent);
+  color: #ffffff;
   font-size: 0.75rem;
   padding: 0.3rem 0.75rem;
   border-radius: 1rem;
@@ -117,12 +126,12 @@
 .blog-article-card h4 {
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
-  color: #fff;
+  color: var(--blog-text);
 }
 
 .blog-read-more-small {
   font-size: 0.85rem;
-  color: #1490d9;
+  color: var(--blog-accent);
   text-decoration: none;
   font-weight: 500;
 }

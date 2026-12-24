@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Bell, HeartHandshake } from "lucide-react";
+import { ArrowUpRight, HeartHandshake } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../styles/UpcomingEvents.css";
 
@@ -14,105 +14,64 @@ interface UpcomingEvent {
 }
 
 const upcomingEvent: UpcomingEvent = {
-  id: "cluecode-click-akyem-bomso",
-  title: "CLICK for Education: Empowering Learning in Akyem Bomso",
+  id: "cluecode-click-mentorship-2027",
+  title: "CLICK Mentorship Program 2027",
   date: "COMING SOON",
-  location: "Akyem Bomso",
-  description: "As part of the ClueCode Learning Initiative for Community Knowledge (CLICK) project, ClueCode is committed to strengthening formal education and creating better learning opportunities for students. Through this outreach, the organization will distribute essential educational materials—including marker boards, markers, dusters, exercise books, pens, and pencils—to three schools in Akyem Bomso in Ghana's Eastern Region. This initiative aims to support effective teaching and learning, enhance classroom engagement, and contribute to the academic development of young learners within the community.",
-  image: "/blog/webinar.jpeg",
+  location: "Online",
+  description:
+    "The CLICK Mentorship Program 2027, organized by ClueCode under its Learning Initiative for Community Knowledge (CLICK), is designed to equip young people with practical digital skills, technical knowledge, and the confidence to thrive in the technology industry. Through structured mentorship, hands-on learning, and guidance from experienced instructors, participants will explore key areas including Frontend Development, Backend Development, Mobile App Development, UI/UX Design, Artificial Intelligence, Git, and GitHub. The program aims to bridge the digital skills gap, nurture emerging talents, encourage innovation, and create opportunities for young people to build meaningful careers in technology. As part of the ClueCode Learning Initiative for Community Knowledge (CLICK) project, ClueCode is committed to strengthening formal education and creating better learning opportunities for students. Through this outreach, the organization will distribute essential educational materials, including marker boards, markers, dusters, exercise books, pens, and pencils, to three schools in Akyem Bomso in Ghana's Eastern Region. This initiative aims to support effective teaching and learning, enhance classroom engagement, and contribute to the academic development of young learners within the community.",
+  image: "/events/click-mentorship.png",
 };
-
 
 const UpcomingEvents = () => {
   return (
     <section className="featured-article-section">
-      <div className="featured-article-container">
-        {/* LEFT CONTENT */}
-        <motion.div
-          className="featured-content"
-          initial={{ opacity: 0, x: -70 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <div className="featured-tag">
-            <span>Upcoming Events</span>
-          </div>
-
-          <h1>{upcomingEvent.title}</h1>
-
-          <p>
-            {upcomingEvent.description}
-          </p>
-
-          <div className="featured-buttons">
-          <Link
-            to={`/blog/${upcomingEvent.id}`}
-            className="blog-read-more-small"
+        <div className="featured-article-container">
+          <motion.div
+            className="featured-content"
+            initial={{ opacity: 0, x: -70 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            <button className="primary-btn">
-              Set Reminder
-              <Bell size={18} />
-            </button>
-          </Link>
-          <Link to="/blog">
-            <button className="secondary-btn">
-              Volunteer
-              <HeartHandshake size={18} />
-            </button>
-            </Link>
-          </div>
+            <h1>{upcomingEvent.title}</h1>
 
-          {/* Floating Stats */}
-          {/* <motion.div
-            className="floating-card"
-            animate={{
-              y: [0, -12, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut" as const,
-            }}
+            <p>{upcomingEvent.description}</p>
+
+            <div className="featured-buttons">
+              <a
+                href="https://clickmentorship.netlify.app/"
+                className="primary-btn"
+                aria-label="Join the CLICK Mentorship Program"
+              >
+                Join Program
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+
+              <Link
+                to="/contact"
+                className="secondary-btn"
+                aria-label="Support the CLICK project"
+              >
+                Support Project
+                <HeartHandshake size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="featured-image-wrapper"
+            initial={{ opacity: 0, x: 70 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            <span>Trending News</span>
-            <h3>100+ Readers</h3>
-          </motion.div> */}
-        </motion.div> 
+            {/* <div className="image-overlay"></div> */}
 
-        {/* RIGHT IMAGE */}
-        <motion.div
-          className="featured-image-wrapper"
-          initial={{ opacity: 0, x: 70 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <div className="image-overlay"></div>
-
-          <img
-            src={upcomingEvent.image}
-            alt="Upcoming Event"
-          />
-
-          {/* Glass Floating Box */}
-          {/* <motion.div
-            className="glass-card"
-            animate={{
-              y: [0, -15, 0],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut" as const,
-            }}
-          >
-            <span>Latest Update</span>
-            <h4>Ocular Manifestations of Systemic Diseases</h4>
-          </motion.div> */}
-        </motion.div>
-      </div>
-    </section>
+            <img src={upcomingEvent.image} alt="Upcoming Event" />
+          </motion.div>
+        </div>
+      </section>
   );
 };
 

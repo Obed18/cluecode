@@ -14,12 +14,18 @@ const VismeContactForm: React.FC = () => {
 
   return (
     <div
-      className="visme_d"
+      className="visme_d contact-form-light"
       data-title="Blog Contact Form"
       data-url="dwoy8wqk-blog-contact-form"
       data-domain="forms"
       data-full-page="True"
       data-form-id="169292"
+      data-theme="light"
+      style={{
+        backgroundColor: "#ffffff",
+        color: "#111827",
+        minHeight: "100%",
+      }}
     ></div>
   );
 };

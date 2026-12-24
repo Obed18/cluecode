@@ -1,32 +1,68 @@
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import "../styles/Contact.css";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljnppdg";
+
 const Contact: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const selectedService = searchParams.get("service") || "";
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     tel: "",
-    inquiry: "General Inquiry",
-    message: "",
+    inquiry: selectedService ? "Hire Us" : "General Inquiry",
+    message: selectedService
+      ? `I would like to request a quote for ${selectedService}.`
+      : "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    setFormData({
-      name: "",
-      email: "",
-      tel: "",
-      inquiry: "General Inquiry",
-      message: "",
-    });
+    setSubmissionStatus("submitting");
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          _subject: "New ClueCode contact inquiry",
+          name: formData.name,
+          email: formData.email,
+          phone: formData.tel,
+          inquiry: formData.inquiry,
+          selectedService: selectedService || undefined,
+          message: formData.message,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      setSubmissionStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        tel: "",
+        inquiry: "General Inquiry",
+        message: "",
+      });
+    } catch {
+      setSubmissionStatus("error");
+    }
   };
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section light-mode">
       <div className="contact-container">
         <div className="contact-header">
           <h2>Get In Touch</h2>
@@ -55,7 +91,7 @@ const Contact: React.FC = () => {
                 </div>
                 <div>
                   <div className="label">Phone</div>
-                  <div className="value">+233 50 444 6344</div>
+                  <div className="value">+233 50 964 3774</div>
                 </div>
               </div>
 
@@ -85,11 +121,30 @@ const Contact: React.FC = () => {
 
           {/* Contact Form */}
           <div className="contact-form-wrapper">
-            <form onSubmit={handleSubmit} className="contact-form">
+            <form
+              action={FORMSPREE_ENDPOINT}
+              method="POST"
+              onSubmit={handleSubmit}
+              className="contact-form"
+            >
+              {selectedService && (
+                <div className="form-group">
+                  <label htmlFor="selected-service">Selected Service</label>
+                  <input
+                    id="selected-service"
+                    name="selectedService"
+                    type="text"
+                    value={selectedService}
+                    readOnly
+                  />
+                </div>
+              )}
+
               <div className="form-group">
                 <label htmlFor="name">Name</label>
                 <input
                   id="name"
+                    name="name"
                   type="text"
                   required
                   value={formData.name}
@@ -103,6 +158,7 @@ const Contact: React.FC = () => {
                 <label htmlFor="email">Email</label>
                 <input
                   id="email"
+                    name="email"
                   type="email"
                   required
                   value={formData.email}
@@ -116,6 +172,7 @@ const Contact: React.FC = () => {
                 <label htmlFor="tel">Phone Number</label>
                 <input
                   id="tel"
+                    name="phone"
                   type="tel"
                   required
                   value={formData.tel}
@@ -129,6 +186,7 @@ const Contact: React.FC = () => {
                 <label htmlFor="inquiry">Inquiry Type</label>
                 <select
                   id="inquiry"
+                  name="inquiry"
                   value={formData.inquiry}
                   onChange={(e) =>
                     setFormData({ ...formData, inquiry: e.target.value })
@@ -145,6 +203,7 @@ const Contact: React.FC = () => {
                 <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
+                    name="message"
                   rows={5}
                   required
                   value={formData.message}
@@ -154,10 +213,30 @@ const Contact: React.FC = () => {
                 ></textarea>
               </div>
 
-              <button type="submit" className="submit-btn">
-                {submitted ? "Message Sent!" : "Send Message"}
+              <button
+                type="submit"
+                className="submit-btn"
+                disabled={submissionStatus === "submitting"}
+              >
+                {submissionStatus === "submitting"
+                  ? "Sending..."
+                  : submissionStatus === "success"
+                    ? "Message Sent!"
+                    : "Send Message"}
                 <Send className="send-icon" />
               </button>
+
+              {submissionStatus === "error" && (
+                <p className="form-status error" role="alert">
+                  We could not send your message. Please try again.
+                </p>
+              )}
+
+              {submissionStatus === "success" && (
+                <p className="form-status success" role="status">
+                  Thanks for reaching out. We&apos;ll get back to you soon.
+                </p>
+              )}
             </form>
           </div>
         </div>

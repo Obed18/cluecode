@@ -1,90 +1,117 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import "../styles/TrustedBy.css";
 
 interface Partner {
-  id: number;
   name: string;
   logo: string;
 }
 
 const partners: Partner[] = [
+  // {
+  //   name: "Addie's Afrique Foundation",
+  //   logo: "/partners/FLOGO.png",
+  // },
   {
-    id: 1,
-    name: "Addie's Afrique Foundation",
-    logo: "/partners/FLOGO.png",
-  },
-  {
-    id: 2,
     name: "RAY Healthcare Africa",
     logo: "/partners/RAY.png",
   },
   {
-    id: 3,
     name: "NexaGrowth Africa",
     logo: "/partners/Nexa.png",
   },
   {
-    id: 4,
     name: "Traved Consult",
     logo: "/partners/traved.png",
   },
-  // {
-  //   id: 5,
-  //   name: "Partner 5",
-  //   logo: "/partners/partner5.png",
-  // },
-  // {
-  //   id: 6,
-  //   name: "Partner 6",
-  //   logo: "/partners/partner6.png",
-  // },
+  {
+    name: "Voltmax Electrical Solutions",
+    logo: "/partners/voltmax.png",
+  },
+  {
+    name: "Health Empowerment Foundation",
+    logo: "/partners/health-empowerment.png",
+  },
 ];
 
-const TrustedBy: React.FC = () => {
-  return (
-    <section className="trusted-section">
-      <div className="trusted-container">
-        <motion.div
-          className="trusted-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2>Trusted By</h2>
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.18,
+    },
+  },
+};
 
-          <p>
-            Proudly collaborating with organizations, institutions, and
-            industry leaders who share our commitment to excellence,
-            innovation, and impact.
-          </p>
+const logoVariants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+    scale: 0.96,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
+
+const PartnersSection: React.FC = () => {
+  return (
+    <section className="partners-section">
+      <div className="partners-container">
+
+        {/* Left Heading */}
+        <motion.div
+          className="partners-heading"
+          initial={{ opacity: 0, x: -25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          <h2>
+            Our Trusted
+            <br />
+            Partners
+          </h2>
         </motion.div>
 
-        <div className="trusted-grid">
+        {/* Right Partner Logos */}
+        <motion.div
+          className="partners-logos"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {partners.map((partner, index) => (
             <motion.div
-              key={partner.id}
-              className="partner-card"
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.08,
+              className="partner-logo"
+              key={partner.name}
+              variants={logoVariants}
+              whileHover={{
+                y: -5,
+                scale: 1.04,
+                transition: { duration: 0.25 },
               }}
             >
               <img
                 src={partner.logo}
-                alt={partner.name}
-                className="partner-logo"
+                alt={`${partner.name} logo`}
+                loading="lazy"
               />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
+
       </div>
     </section>
   );
 };
 
-export default TrustedBy;
+export default PartnersSection;

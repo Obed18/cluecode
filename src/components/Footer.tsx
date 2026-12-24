@@ -1,10 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  Facebook,
-  Instagram,
-  Youtube,
-  Twitter,
   Mail,
   Phone,
   MapPin,
@@ -12,6 +8,26 @@ import {
 import { useNavigate } from "react-router-dom";
 import "../styles/Footer.css";
 import { RiTwitterXLine } from "react-icons/ri";
+
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaXTwitter, FaWhatsapp } from "react-icons/fa6";
+
+
+type IconProps = {
+  size?: number;
+  className?: string;
+};
+
+
+
+const FacebookIcon: React.FC<IconProps> = (props) => React.createElement(FaFacebookF as any, props);
+const InstagramIcon: React.FC<IconProps> = (props) => React.createElement(FaInstagram as any, props);
+const TwitterIcon: React.FC<IconProps> = (props) => React.createElement(FaXTwitter as any, props);
+const LinkedinIcon: React.FC<IconProps> = (props) => React.createElement(FaLinkedinIn as any, props);
+const YoutubeIcon: React.FC<IconProps> = (props) => React.createElement(FaYoutube as any, props);
+const WhatsappIcon: React.FC<IconProps> = (props) => React.createElement(FaWhatsapp as any, props);
+
+
 
 const Footer: React.FC = () => {
   const navigate = useNavigate();
@@ -47,16 +63,22 @@ const Footer: React.FC = () => {
           </p>
           <div className="footer-socials">
             <a href="#" aria-label="Facebook">
-              <Facebook size={24}/>
+              <FacebookIcon size={24}/>
+            </a>
+            <a href="https://www.linkedin.com/company/cluecode/" aria-label="LinkedIn">
+              <LinkedinIcon size={24}/>
             </a>
             <a href="https://www.instagram.com/cluecode_?igsh=d2M5cW9lNnFiMDRy&utm_source=qr" aria-label="Instagram">
-              <Instagram size={24}/>
+              <InstagramIcon size={24}/>
             </a>
             <a href="https://www.youtube.com/@ClueCodeLTD" aria-label="YouTube">
-              <Youtube size={24}/>
+              <YoutubeIcon size={24}/>
             </a>
             <a href="https://x.com/cluecode_?s=21" aria-label="Twitter">
-              <RiTwitterXLine size={24}/>
+              <TwitterIcon size={24}/>
+            </a>
+            <a href="https://wa.me/233509643774" aria-label="Twitter">
+              <WhatsappIcon size={24}/>
             </a>
           </div>
         </div>
@@ -99,7 +121,7 @@ const Footer: React.FC = () => {
               <Mail size={18} /> info@cluecode.org
             </li>
             <li>
-              <Phone size={18} /> +233 50 444 6344
+              <Phone size={18} /> +233 50 964 3774
             </li>
             <li>
               <MapPin size={18} /> Accra, Ghana

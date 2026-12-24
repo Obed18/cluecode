@@ -3,7 +3,8 @@
 
 .about-section-section {
   padding: 80px 20px;
-  background: linear-gradient(to bottom, #0d1321, #0b152e);
+  background: linear-gradient(to bottom, #f5f7fa, #ffffff);
+  color: #0d1321;
 }
 
 .about-section-container {
@@ -19,7 +20,7 @@
 .about-section-header h2 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0d1321;
   text-align: center;
  font-family: 'Unbounded', sans-serif !important;
 }
@@ -30,7 +31,7 @@
 
 .about-section-header p {
   margin-top: 15px;
-  color: #aab5cc;
+  color: #596476;
   font-size: 1.1rem;
   max-width: 800px;
   text-align: center;
@@ -45,7 +46,7 @@
 }
 
 .about-section-text p {
-  color: #9aafd1;
+  color: #596476;
   line-height: 1.7;
   margin-bottom: 20px;
   font-size: 1.05rem;
@@ -58,35 +59,36 @@
 }
 
 .about-section-card {
-  background: #1f2a46;
+  background: #ffffff;
   padding: 20px;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(13, 19, 33, 0.08);
   transition: all 0.3s ease;
 }
 
 .about-section-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(13, 19, 33, 0.14);
 }
 
 .about-section-card h3 {
   margin-top: 10px;
   font-size: 1.1rem;
-  color: #fff;
+  color: #0d1321;
 }
 
 .about-card-paragraph {
   margin-top: 8px;
   font-size: 0.9rem;
-  color: #a8bbe2 !important;
+  color: #596476 !important;
 }
 
 .about-highlight {
   background: #1490d9;
-  color: white;
+  color: #ffffff;
   padding: 40px 20px;
   text-align: center;
+  font-family: 'Unbounded', sans-serif !important;
 }
 
 .about-highlight h3 {
@@ -102,8 +104,8 @@
 }
 .contact-us-btn {
   margin-top: 25px;
-  border: 2px solid #ffffff;
-  color: white;
+  border: 2px solid #f1f1f1;
+  color: #ffffff;
   padding: 12px 30px;
   font-size: 1rem;
   font-weight: 600;
@@ -112,8 +114,9 @@
   background: transparent;
 }
 .contact-us-btn:hover {
-  background-color: #1490d9;
-  color: white;
+  background-color: #00b18c;
+  border-color: #00b18c;
+  color: #0d1321;
 }
 
 @media (max-width: 768px) {

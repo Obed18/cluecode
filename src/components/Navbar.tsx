@@ -69,7 +69,6 @@ export default function Navbar() {
     { path: "/portfolio", label: "Portfolio" },
     { path: "/partner", label: "Partner" },
     { path: "/blog", label: "Blog", isParent: true  },
-    { path: "/contact", label: "Contact" },
   ];
 
 
@@ -172,46 +171,41 @@ export default function Navbar() {
               <X className="sidebar-close-icon" onClick={toggleMenu} />
               <ul>
                 <li>
-                  <a href="/">
+                  <Link to="/">
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/about">
+                  <Link to="/about">
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/services">
+                  <Link to="/services">
                     Services
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/portfolio">
+                  <Link to="/portfolio">
                     Portfolio
-                  </a>
+                  </Link>
                 </li>
           <li>
-            <a href="/portfolio">Portfolio</a>
+            <Link to="/portfolio">Portfolio</Link>
           </li>
           <li>
-            <a href="/partner">
+            <Link to="/partner">
               Partner
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/blog">
+            <Link to="/blog">
               Blog
-            </a>
+            </Link>
           </li>
-          <li>
-                  <a href="/contact" onClick={toggleMenu}>
-                    Contact
-                  </a>
-                </li>
               </ul>
               <motion.div
-                className="footer-bottom"
+                className="sidebar-footer-bottom"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
@@ -220,7 +214,7 @@ export default function Navbar() {
           <button className="button-outline">Contact</button>
           <button className="button-filled">Get Started</button>
         </div>
-                <p>© 2025 CREATE Hub Ghana. All rights reserved.</p>
+                <p>© 2025 ClueCode. All rights reserved.</p>
               </motion.div>
             </motion.div>
           </>

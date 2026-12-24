@@ -11,7 +11,7 @@ const Team: React.FC = () => {
         <div className="team-header">
           <h2 className="team-title">Meet Our Team</h2>
           <p className="team-subtitle">
-            Passionate innovators driving change across Africa
+            Passionate innovators driving change across the world.
           </p>
         </div>
 

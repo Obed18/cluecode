@@ -1,0 +1,155 @@
+.reminder-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.reminder-modal {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: #07111f;
+  color: #ffffff;
+  padding: 34px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+}
+
+.reminder-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.reminder-modal-close:hover,
+.reminder-modal-close:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.reminder-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: rgba(20, 144, 217, 0.14);
+  color: #33a3e4;
+}
+
+.reminder-modal h2 {
+  max-width: 430px;
+  margin: 0 44px 12px 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+
+.reminder-modal p {
+  margin-bottom: 26px;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.7;
+}
+
+.reminder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reminder-form label {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reminder-form label span {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 400;
+}
+
+.reminder-form input {
+  width: 100%;
+  min-height: 50px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  outline: none;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0 15px;
+  font-size: 0.96rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reminder-form input:focus {
+  border-color: #33a3e4;
+  box-shadow: 0 0 0 4px rgba(51, 163, 228, 0.16);
+}
+
+.reminder-form input[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.reminder-error {
+  margin: -6px 0 8px;
+  color: #fecaca;
+  font-size: 0.82rem;
+}
+
+.reminder-submit {
+  min-height: 52px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #33a3e4, #1490d9);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.reminder-submit:hover,
+.reminder-submit:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(20, 144, 217, 0.28);
+}
+
+@media (max-width: 560px) {
+  .reminder-modal-backdrop {
+    align-items: flex-end;
+    padding: 14px;
+  }
+
+  .reminder-modal {
+    max-height: calc(100vh - 28px);
+    padding: 28px 20px 22px;
+    border-radius: 16px;
+  }
+
+  .reminder-modal h2 {
+    margin-right: 36px;
+    font-size: 1.1rem;
+  }
+}

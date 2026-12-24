@@ -2,6 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import "../styles/global.css";
 import Navbar from "../components/Navbar";
+import ArticleHero from "../components/ArticleHero";
 import ArticleSection from "../components/ArticleSection";
 import { Blog } from "../components/ArticleSection";
 import blogPosts from "../data/blogData";
@@ -17,7 +18,10 @@ const Article: React.FC = () => {
     <div className="article-div">
       <Navbar />
       {blog ? (
-        <ArticleSection blog={blog} />
+        <>
+          <ArticleHero article={blog} />
+          <ArticleSection blog={blog} />
+        </>
       ) : (
         <p style={{ padding: "2rem", textAlign: "center" }}>
           Article not found.

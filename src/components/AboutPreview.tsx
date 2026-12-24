@@ -1,86 +1,145 @@
-import React from "react";
-import { motion, easeOut } from "framer-motion";
+
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
 import "../styles/AboutPreview.css";
-import { Link } from "react-router-dom";
 
+interface AboutSectionProps {
+  imageSrc?: string;
+  aboutLink?: string;
+}
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: easeOut,
-    },
-  },
-};
+const AboutPreview: React.FC<AboutSectionProps> = ({
+  imageSrc = "/images/Hero5.png",
+  aboutLink = "/about",
+}) => {
+  const paragraph =
+    "ClueCode is a technology company that creates smart digital solutions to help individuals, startups, and businesses tackle real-world problems, boosting efficiency, productivity, and opportunities in the digital economy.";
 
-const AboutPreview = () => {
+  const secondaryParagraph =
+    "We leverage software development, AI, and emerging technologies to build innovative web applications, mobile apps, and intelligent systems that address the evolving needs of organizations and communities.";
+
   return (
-    <>
-    <motion.section
-      className="about-section"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      id="about"
-    >
-      <div className="about-blur-bg" />
-      <div className="about-container">
-        {/* Header */}
-        <div className="about-header">
-            <motion.h2
-              className="skills-title"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span>About</span> Us
-            </motion.h2>
-            </div>
-      <div className="about-content">
-        <div className="about-text">
-          <div className="title-container">
-            <div className="horizontal-line"></div>
+    <section className="clue-about" id="about">
+      <div className="clue-about-grid" aria-hidden="true" />
+
+      <div className="clue-about-container">
+
+        {/* Section Heading */}
+        <motion.div
+          className="clue-about-heading"
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="clue-about-title">
+            <h2>
+              ABOUT
+              <span className="clue-about-second-line">
+                <span className="clue-outline-text">US</span>
+
+                <motion.span
+                  className="clue-about-arrow"
+                  whileHover={{ rotate: -45, scale: 1.08 }}
+                  transition={{ type: "spring", stiffness: 250 }}
+                >
+                  <ArrowLeft size={48} strokeWidth={1.8} />
+                </motion.span>
+              </span>
+            </h2>
           </div>
-          <p>
-            ClueCode is a technology company that creates smart digital solutions to help individuals, startups, and businesses tackle real-world problems, boosting efficiency, productivity, and opportunities in the digital economy.{" "}
-          </p>
-          <p>
-            ClueCode leverages software development, AI, and emerging technologies to create innovative web apps, mobile apps, and intelligent systems that address the evolving needs of organizations and communities.{" "}
-          </p>
-          <p>
-            ClueCode is driven by a mission to empower businesses and young innovators with technology solutions and tools to thrive and compete in a fast-evolving digital world.
-            Through{" "}
-            <span className="highlight">collaboration</span>, {" "}
-            <span className="highlight">research</span> and{" "}
-            <span className="highlight"> continuous learning</span>, the company strives to transform ideas into impactful digital products.
-          </p>
-          <p>
-            As a <span className="highlight">forward-thinking</span> technology company, <span className="highlight">ClueCode</span> is committed to shaping the future through <span className="highlight">innovation</span>, <span className="highlight">problem-solving</span>, and <span className="highlight">technological advancement</span>.
-          </p>
-        </div>
-        <div className="about-image">
+
+          <div className="clue-about-label">
+            <span>WHO WE ARE</span>
+          </div>
+        </motion.div>
+
+        {/* Main Content */}
+        <div className="clue-about-content">
+
+          {/* Text Content */}
           <motion.div
-            className="image-wrapper"
-            whileHover={{ scale: 1.05 }}
-            transition={{ type: "spring", stiffness: 300 }}
+            className="clue-about-copy"
+            initial={{ opacity: 0, x: -45 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
           >
-            <img src="ClueCode-logo.png" alt="logo" />
-            <div className="border-outline" />
+            <div className="clue-about-description">
+              <span className="clue-about-accent-line" />
+
+              <div className="clue-about-text">
+                <p className="clue-about-intro">
+                  {paragraph}
+                </p>
+
+                <p>
+                  {secondaryParagraph}
+                </p>
+
+                <p>
+                  Driven by a mission to empower businesses and
+                  young innovators, we transform ideas into impactful
+                  digital products through collaboration, research,
+                  and continuous learning.
+                </p>
+              </div>
+            </div>
+
+            <motion.a
+              href={aboutLink}
+              className="clue-about-readmore"
+              whileHover={{ x: 7 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <span>Discover Our Story</span>
+              <span className="clue-readmore-icon">
+                <ArrowUpRight size={19} />
+              </span>
+            </motion.a>
           </motion.div>
+
+          {/* Image */}
+          <motion.div
+            className="clue-about-image-wrapper"
+            initial={{ opacity: 0, x: 55, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.9,
+              delay: 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <div className="clue-about-image">
+              <img
+                src={imageSrc}
+                alt="ClueCode technology and innovation"
+                loading="lazy"
+              />
+
+              <div className="clue-image-overlay" />
+
+              <div className="clue-image-caption">
+                <span className="clue-image-caption-line" />
+                <div>
+                  <span>INNOVATION THROUGH CODE</span>
+                  <p>Discover the Clue.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="clue-image-decoration" />
+          </motion.div>
+
         </div>
+
       </div>
-      </div>
-    </motion.section>
-    <div className="about-more-btn">
-      <Link to="/about">
-          <button className="about-more">Read more</button>
-          </Link>
-          </div>
-          </>
+    </section>
   );
 };
 

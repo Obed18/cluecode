@@ -93,7 +93,7 @@ const HeroSection: React.FC = () => {
         </motion.p>
 
         <motion.div
-          className="hero-buttons"
+          className="home-hero-buttons"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 1 }}
@@ -103,7 +103,7 @@ const HeroSection: React.FC = () => {
           </button>
 
           <button className="btn-outline" onClick={() => navigate("/contact")}>
-            <Play size={18} /> Join Our Programs
+            <Play size={18} /> Join Us
           </button>
         </motion.div>
 

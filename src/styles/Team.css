@@ -1,16 +1,9 @@
 /* General Section Styling */
 .team-section {
   padding: 5rem 1rem;
-  background: radial-gradient(circle at top, #0f172a, #020617);
-  color: #ffffff;
+  background: linear-gradient(135deg, #f5f7fa, #ffffff);
+  color: #0d1321;
   font-family: "Poppins", sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  .team-section {
-    background-color: #111827;
-    color: #f9fafb;
-  }
 }
 
 /* Container */
@@ -36,13 +29,7 @@
 
 .team-subtitle {
   font-size: 1.125rem;
-  color: #afbdd1;
-}
-
-@media (prefers-color-scheme: dark) {
-  .team-subtitle {
-    color: #afbdd1;
-  }
+  color: #596476;
 }
 
 /* Grid Layout */
@@ -80,7 +67,7 @@
 .team-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  background: linear-gradient(to top, rgba(13, 19, 33, 0.72), transparent);
   opacity: 0;
   display: flex;
   align-items: flex-end;
@@ -96,7 +83,7 @@
 
 .social-icon {
   background-color: #ffffff;
-  color: #111827;
+  color: #0d1321;
   border-radius: 50%;
   padding: 0.5rem;
   display: flex;
@@ -106,8 +93,8 @@
 }
 
 .social-icon:hover {
-  background-color: #1490d9;
-  color: #ffffff;
+  background-color: #00b18c;
+  color: #0d1321;
 }
 
 /* Text */
@@ -123,21 +110,9 @@
   margin-bottom: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  .member-role {
-    color: #1490d9;
-  }
-}
-
 .member-bio {
   font-size: 0.9rem;
-  color: #a1aec0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .member-bio {
-    color: #a1aec0;
-  }
+  color: #596476;
 }
 
 /* Animations */

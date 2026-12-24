@@ -11,7 +11,10 @@ export const images = {
   team: [
     "/Obed.jpg",
     "/Dela.jpeg",
-    "/account.png",
+    "/team/aisha.jpeg",
+    "/team/najat.jpeg",
+    "/team/Kingsford.jpeg",
+    "/team/david.png",
     "/account.png",
   ],
 

@@ -25,8 +25,6 @@ type ModalState =
       projectId?: string;
     };
 
-const PRIMARY = "#026937";
-
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -400,13 +398,24 @@ const PortfolioCard: React.FC = () => {
         description:
           "An interactive virtual webinar designed to equip students, aspiring developers, and technology enthusiasts with practical web development skills. The session covered modern web technologies, front-end and back-end development fundamentals, industry best practices, and career insights, empowering participants to build responsive, user-friendly websites and advance their digital skills.",
       },
+      {
+        id: "click-mentorship-2027",
+        section: "stem",
+        name: "CLICK Mentorship Program 2027",
+        service: "Practical mentorship in frontend, backend, mobile development, UI/UX, AI, Git, and GitHub.",
+        imageSrc: "/events/click-mentorship.png",
+        public: true,
+        link: "https://clickmentorship.netlify.app/",
+        description:
+          "The CLICK Mentorship Program equips young people with practical digital skills, technical knowledge, and the confidence to thrive in the technology industry through structured mentorship and hands-on learning.",
+      },
     ],
     []
   );
 
   const technologyProjects = data.filter((p) => p.section === "technology");
   const digitalItems = data.filter((p) => p.section === "digital");
-  const stemHighlight = data.find((p) => p.section === "stem");
+  const stemItems = data.filter((p) => p.section === "stem");
   
   // Ensure items are unique by id to avoid accidental duplicates
   const uniqueById = <T extends { id: string }>(arr: T[]) => Array.from(new Map(arr.map((it) => [it.id, it])).values());
@@ -518,18 +527,23 @@ const PortfolioCard: React.FC = () => {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
           >
-            {stemHighlight ? (
-              <div className="pc-stemInner">
+            {stemItems.map((item) => (
+              <div className="pc-stemInner" key={item.id}>
                 <div className="pc-stemMedia">
-                  <img className="pc-stemImage" src={stemHighlight.imageSrc} alt={stemHighlight.name} loading="lazy" />
+                  <img className="pc-stemImage" src={item.imageSrc} alt={item.name} loading="lazy" />
                 </div>
                 <div className="pc-stemBody">
                   <div className="pc-badge pc-badgeStem">Highlight</div>
-                  <h3 className="pc-stemTitle">{stemHighlight.name}</h3>
-                  <p className="pc-stemDesc">{stemHighlight.service}</p>
+                  <h3 className="pc-stemTitle">{item.name}</h3>
+                  <p className="pc-stemDesc">{item.service}</p>
+                  {item.link ? (
+                    <a className="pc-stemLink" href={item.link} target="_blank" rel="noreferrer">
+                      Join Program
+                    </a>
+                  ) : null}
                 </div>
               </div>
-            ) : null}
+            ))}
           </motion.div>
         </div>
       </section>

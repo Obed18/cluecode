@@ -13,12 +13,16 @@ import Portfolio from "./pages/Portfolio";
 import About from "./pages/About";
 import Article from "./pages/Article";
 import Partner from "./pages/Partner";
-
+// import Pricing from "./pages/Pricing";
+import GetQuote from "./pages/GetQuote";
+import Volunteer from "./pages/Volunteer";
+import RouteSeo from "./components/RouteSeo";
 
 
 const App: React.FC = () => {
   return (
     <Router>
+      <RouteSeo />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -29,6 +33,9 @@ const App: React.FC = () => {
         <Route path="/about" element={<About />} />
         <Route path="/blog/:id" element={<Article />} />
         <Route path="/partner" element={<Partner />} />
+        {/* <Route path="/pricing" element={<Pricing />} /> */}
+        <Route path="/get-quote" element={<GetQuote />} />
+        <Route path="/volunteer" element={<Volunteer />} />
       </Routes>
       <Footer />
     </Router>

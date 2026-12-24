@@ -1,33 +1,45 @@
 export const teamMembers = [
   {
     name: "Obed Otu Ayor",
-    role: "Founder & CEO",
+    role: "Founder & Executive Director",
     bio: "Software Engineer and Tech Lead passionate about building scalable solutions and driving innovation across Africa’s tech ecosystem.",
     image: 0,
   },
   {
-    name: "Desmond Dela Yatsi",
-    role: "Director of Strategic Alliances",
-    bio: "Driving impactful partnerships, shaping collaborations, and ensuring strong governance across all external relationships.",
-    image: 1,
-  },
-  {
     name: "Clifford Kesse",
     role: "Managing Director",
-    bio: "Creative digital strategist and design lead focused on crafting impactful user experiences and visually compelling digital solutions.",
-    image: 2,
+    bio: "Experienced technology strategist and business leader, driving growth and innovation in the African tech landscape.",
+    image: 6,
+  },
+  {
+    name: "Desmond Dela Yatsi",
+    role: "Director of Strategy & Innovation",
+    bio: "Guiding ClueCode’s strategic direction, driving innovation, identifying growth opportunities, and developing initiatives that strengthen organizational performance and long-term impact.",
+    image: 1,
   },
   {
     name: "Najat Mohammed",
     role: "Chief Operations Officer",
-    bio: "Web development lead specializing in building responsive, high-performance applications and leading teams to deliver scalable digital solutions.",
+    bio: "Overseeing daily operations, coordinating internal teams, streamlining organizational processes, and ensuring efficient execution of ClueCode’s strategies, programmes, and business activities.",
     image: 3,
   },
   {
+    name: "Aisha Mohammed Salis",
+    role: "Director of Strategic Partnerships",
+    bio: "Driving strategic alliances, cultivating high-impact partnerships, fostering meaningful collaborations, and strengthening stakeholder relationships to advance ClueCode’s vision and growth.",
+    image: 2,
+  },
+  {
     name: "Kingsford Sam",
-    role: "Web Development Lead",
-    bio: "Web development lead specializing in building responsive, high-performance applications and leading teams to deliver scalable digital solutions.",
-    image: 3,
+    role: "Director of Mentorship Programme",
+    bio: "Overseeing mentorship initiatives, coordinating mentors and mentees, and creating opportunities for skills development, guidance, and professional growth.",
+    image: 4,
+  },
+  {
+    name: "David Kakari",
+    role: "Director of Programmes & Projects",
+    bio: "Overseeing programme development, strategic project planning, and effective implementation, ensuring initiatives are delivered efficiently, objectives are achieved, and measurable impact is created across ClueCode’s activities.",
+    image: 5,
   },
 ];
 

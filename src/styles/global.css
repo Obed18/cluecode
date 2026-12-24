@@ -1,8 +1,17 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+@font-face {
+  font-family: "Pinokio Sans";
+  src: url("../assets/fonts/PinokioSans_Medium.p.3x1zlhi8pf-12.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 * {
-  font-family: "Poppins", sans-serif;
+  font-family: "Pinokio Sans", sans-serif !important;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
