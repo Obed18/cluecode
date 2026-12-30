@@ -23,9 +23,10 @@ const Article: React.FC = () => {
           <ArticleSection blog={blog} />
         </>
       ) : (
-        <p style={{ padding: "2rem", textAlign: "center" }}>
-          Article not found.
-        </p>
+        <main style={{ padding: "2rem", textAlign: "center" }}>
+          <h1>Article not found</h1>
+          <p>We could not find the article you requested.</p>
+        </main>
       )}
     </div>
   );

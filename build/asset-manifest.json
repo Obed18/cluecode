@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/static/css/main.9daa9d84.css",
-    "main.js": "/static/js/main.196b3f28.js",
+    "main.css": "/static/css/main.d01333fc.css",
+    "main.js": "/static/js/main.78417e61.js",
     "static/media/Hero6.jpeg": "/static/media/Hero6.e5f657266f4db08015e2.jpeg",
     "static/media/second-hero.jpg": "/static/media/second-hero.5672e6ab5cf4a0e214bd.jpg",
     "static/media/PinokioSans_Medium.p.3x1zlhi8pf-12.woff2": "/static/media/PinokioSans_Medium.p.3x1zlhi8pf-12.bb46984bafeae2ed320d.woff2",
     "index.html": "/index.html",
-    "main.9daa9d84.css.map": "/static/css/main.9daa9d84.css.map",
-    "main.196b3f28.js.map": "/static/js/main.196b3f28.js.map"
+    "main.d01333fc.css.map": "/static/css/main.d01333fc.css.map",
+    "main.78417e61.js.map": "/static/js/main.78417e61.js.map"
   },
   "entrypoints": [
-    "static/css/main.9daa9d84.css",
-    "static/js/main.196b3f28.js"
+    "static/css/main.d01333fc.css",
+    "static/js/main.78417e61.js"
   ]
 }

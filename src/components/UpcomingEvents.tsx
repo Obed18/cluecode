@@ -34,7 +34,7 @@ const UpcomingEvents = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h1>{upcomingEvent.title}</h1>
+            <h2>{upcomingEvent.title}</h2>
 
             <p>{upcomingEvent.description}</p>
 

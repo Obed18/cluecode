@@ -131,7 +131,7 @@ const ArticleSection: React.FC<ArticleSectionProps> = ({ blog }) => {
 
         <span className="article-category-badge">{blog.category}</span>
 
-        <h1 className="article-title">{blog.title}</h1>
+        <h2 className="article-title">{blog.title}</h2>
 
         <div className="article-meta">
           <div className="article-item">

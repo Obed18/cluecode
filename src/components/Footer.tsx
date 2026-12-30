@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
             Code. Create. Empower.
           </p>
           <div className="footer-socials">
-            <a href="#" aria-label="Facebook">
+            <a href="https://www.facebook.com/cluecode" aria-label="Facebook">
               <FacebookIcon size={24}/>
             </a>
             <a href="https://www.linkedin.com/company/cluecode/" aria-label="LinkedIn">
